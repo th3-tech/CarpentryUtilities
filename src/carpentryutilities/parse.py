@@ -1,21 +1,21 @@
-def parseFrac(frac):
+def parseFrac(frac: str) -> float:
     fracClean = frac.strip()
     parts = fracClean.split("/")
     decimal = int(parts[0]) / int(parts[1])
+    decimal = float(decimal)
     return decimal
 
-def parseLen(term):
+def parseLen(term: str) -> float:
     term = term.strip()
 
     feet = 0
     whole = 0
     frac = 0
+    inches = ''
 
     if (not "'" in term):
-        feet = 0
         inches = term
     elif(not "\"" in term):
-        inches = 0
         feet = float(term.strip("' "))
     else:
         feet, inches = term.split("'")
@@ -32,7 +32,7 @@ def parseLen(term):
         else:
             whole = float(inches)
     
-    totalLen = feet * 12 + whole + frac
+    totalLen = feet * 12.0 + whole + frac
 
     return totalLen
 

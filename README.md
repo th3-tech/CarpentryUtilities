@@ -12,8 +12,10 @@
 
 ## Installation
 
+just install it locally if you want it
+
 ```console
-pip install caprentryutilities
+python3 -m pip install <package-path>
 ```
 
 ## License
